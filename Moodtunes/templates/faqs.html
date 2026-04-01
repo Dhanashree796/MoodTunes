@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-wrapper glass-panel">
+    <h1 class="glow-text text-center">Frequently Asked Questions</h1>
+    <div class="faq-container">
+        <button class="accordion glass-inner">Does this record my video? <span>+</span></button>
+        <div class="panel"><p>No. Video is processed in RAM frame-by-frame and immediately discarded. Nothing is saved to our servers.</p></div>
+
+        <button class="accordion glass-inner">Can I use the music commercially? <span>+</span></button>
+        <div class="panel"><p>Yes! All generated MIDI files are 100% royalty-free. You hold the rights to whatever the AI generates for you.</p></div>
+
+        <button class="accordion glass-inner">Why is it only generating piano sounds? <span>+</span></button>
+        <div class="panel"><p>MIDI files don't contain audio, just note data. You can download the MIDI and drop it into a DAW (like FL Studio or Ableton) to use any instrument you want!</p></div>
+    </div>
+</div>
+<script>
+    // FAQ Accordion Logic
+    document.querySelectorAll('.accordion').forEach(acc => {
+        acc.addEventListener('click', function() {
+            this.classList.toggle('active');
+            const panel = this.nextElementSibling;
+            if (panel.style.maxHeight) { panel.style.maxHeight = null; this.querySelector('span').innerText = '+'; } 
+            else { panel.style.maxHeight = panel.scrollHeight + "px"; this.querySelector('span').innerText = '-'; }
+        });
+    });
+</script>
+{% endblock %}

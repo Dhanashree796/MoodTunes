@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-wrapper glass-panel">
+    <h1 class="glow-text text-center">System Architecture</h1>
+    <div class="timeline">
+        <div class="timeline-item glass-inner">
+            <h3>1. Facial Parsing</h3>
+            <p>Your webcam feed is processed locally, extracting 468 facial landmarks to map micro-expressions.</p>
+        </div>
+        <div class="timeline-item glass-inner">
+            <h3>2. Emotion Vectorization</h3>
+            <p>Expressions are translated into a Valence-Arousal matrix, identifying dominant emotional states.</p>
+        </div>
+        <div class="timeline-item glass-inner">
+            <h3>3. Autoregressive Synthesis</h3>
+            <p>A Conditional LSTM neural network takes your emotion vector and predicts a mathematically harmonious sequence of musical notes.</p>
+        </div>
+        <div class="timeline-item glass-inner">
+            <h3>4. Browser Playback</h3>
+            <p>Tone.js parses the generated MIDI binary and synthesizes the audio in real-time through your browser's Web Audio API.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

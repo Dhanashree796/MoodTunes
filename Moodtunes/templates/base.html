@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTunes AI Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/tone"></script>
+    <script src="https://unpkg.com/@tonejs/midi"></script>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <nav class="glass-nav">
+        <a href="/" class="logo-link">
+            <div class="gradient-text logo">MoodTunes</div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/" class="{% if request.endpoint == 'index' %}active{% endif %}">Home</a></li>
+            <li><a href="/generate" class="{% if request.endpoint == 'generate_page' %}active{% endif %}">AI Studio</a></li>
+            <li><a href="/howitworks" class="{% if request.endpoint == 'howitworks' %}active{% endif %}">How it Works</a></li>
+            <li><a href="/about" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a></li>
+            <li><a href="/faqs" class="{% if request.endpoint == 'faqs' %}active{% endif %}">FAQs</a></li>
+            <li><a href="/contact" class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <main class="page-transition">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="glass-footer">
+        <p>&copy; 2026 MoodTunes Neural Audio Interface. All rights reserved.</p>
+    </footer>
+</body>
+</html>

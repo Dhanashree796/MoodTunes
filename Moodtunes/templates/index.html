@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <div class="hero-content glass-panel">
+        <h1 class="glow-text mega-title">Music Driven by Your <span class="gradient-text">Emotions</span></h1>
+        <p class="hero-sub">MoodTunes utilizes state-of-the-art facial recognition and Conditional LSTMs to instantly synthesize MIDI compositions matching your exact psychological state.</p>
+        <div class="hero-buttons">
+            <a href="/generate" class="btn-glow">Enter AI Studio</a>
+            <a href="/howitworks" class="btn-outline">View Architecture</a>
+        </div>
+    </div>
+    
+    <div class="features-grid">
+        <div class="feature-card glass-panel">
+            <h3>📷 Real-Time Vision</h3>
+            <p>Advanced OpenCV facial mapping reads your micro-expressions instantly.</p>
+        </div>
+        <div class="feature-card glass-panel">
+            <h3>🧠 Neural Synthesis</h3>
+            <p>Our deep learning core generates completely unique melodies, never loops.</p>
+        </div>
+        <div class="feature-card glass-panel">
+            <h3>🎛️ Total Control</h3>
+            <p>Adjust AI creativity, tempo, and style natively in the browser.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

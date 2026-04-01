@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-wrapper glass-panel" style="max-width: 600px; margin: auto;">
+    <h1 class="glow-text text-center">Initiate Contact</h1>
+    <form class="glass-form" onsubmit="event.preventDefault(); alert('Message sent to the void.');">
+        <div class="input-group">
+            <input type="text" required>
+            <label>Identification (Name)</label>
+        </div>
+        <div class="input-group">
+            <input type="email" required>
+            <label>Transmission Vector (Email)</label>
+        </div>
+        <div class="input-group">
+            <textarea required rows="4"></textarea>
+            <label>Data Payload (Message)</label>
+        </div>
+        <button type="submit" class="btn-glow w-100">Transmit</button>
+    </form>
+</div>
+{% endblock %}

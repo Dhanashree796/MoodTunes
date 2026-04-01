@@ -1,0 +1,135 @@
+:root {
+    --bg-dark: #07070a;
+    --primary: #9d4edd;
+    --secondary: #00f5d4;
+    --glass: rgba(20, 20, 30, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #f8f9fa;
+    --text-muted: #adb5bd;
+}
+
+body {
+    margin: 0; font-family: 'Outfit', 'Inter', sans-serif;
+    background-color: var(--bg-dark); color: var(--text-main);
+    overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh;
+}
+
+/* Animated Backgrounds */
+.animated-bg {
+    position: fixed; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle at center, rgba(35, 16, 58, 0.8) 0%, var(--bg-dark) 40%);
+    animation: rotateBg 30s linear infinite; z-index: -2;
+}
+@keyframes rotateBg { 100% { transform: rotate(360deg); } }
+
+.blob { position: fixed; border-radius: 50%; filter: blur(80px); z-index: -1; opacity: 0.3; animation: float 10s infinite alternate; }
+.blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: var(--primary); }
+.blob-2 { bottom: -10%; right: -10%; width: 400px; height: 400px; background: var(--secondary); animation-delay: -5s; }
+@keyframes float { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(50px) scale(1.1); } }
+
+/* Premium Glass Navbar */
+.glass-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 4rem; background: rgba(10, 10, 15, 0.6);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: sticky; top: 0; z-index: 1000;
+}
+
+.logo-link { text-decoration: none; }
+.gradient-text {
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
+    background-size: 200% auto;
+    background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-weight: 800; font-size: 1.8rem; letter-spacing: 1px;
+    animation: gradientFlow 4s linear infinite; display: inline-block;
+}
+@keyframes gradientFlow { 0% { background-position: 0%; } 100% { background-position: 200%; } }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; margin: 0; padding: 0; }
+.nav-links a {
+    color: var(--text-muted); text-decoration: none; font-weight: 500;
+    position: relative; transition: 0.3s; font-size: 1.1rem; padding-bottom: 5px;
+}
+.nav-links a:hover { color: white; text-shadow: 0 0 10px var(--secondary); }
+.nav-links a::after {
+    content: ""; position: absolute; bottom: 0; left: 0;
+    width: 0%; height: 2px; background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: width 0.3s ease;
+}
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a.active { color: white; text-shadow: 0 0 12px var(--secondary); }
+
+/* Studio Container */
+main { flex: 1; padding: 3rem 2rem; display: flex; justify-content: center; align-items: flex-start; }
+.glass-panel {
+    background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+.glass-inner { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 1.5rem; }
+.studio-container { max-width: 1100px; width: 100%; padding: 2rem; }
+
+/* Tab System */
+.tabs { display: flex; gap: 1rem; border-bottom: 1px solid var(--glass-border); margin-bottom: 2rem; padding-bottom: 1rem; }
+.tab-btn { background: none; border: none; color: var(--text-muted); font-size: 1.1rem; cursor: pointer; transition: 0.3s; padding: 0.5rem 1rem; font-weight: 600; }
+.tab-btn.active { color: white; border-bottom: 2px solid var(--secondary); text-shadow: 0 0 10px var(--secondary); }
+.tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+.tab-content.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- FIXED: Webcam & Chart UI (Side-by-Side Lock) --- */
+.input-type-selector { margin-bottom: 1.5rem; display: flex; gap: 1rem; justify-content: center; }
+.split-view { 
+    display: flex; gap: 2rem; margin-bottom: 2rem; 
+    align-items: stretch; /* Forces equal height */
+}
+.video-wrapper, .chart-wrapper { 
+    flex: 1; position: relative; background: rgba(0,0,0,0.5); 
+    border-radius: 12px; border: 1px solid var(--glass-border); padding: 1rem; 
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 400px; max-height: 400px; /* Locks height to prevent pushing down */
+}
+#inputArea { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+video { width: 100%; max-height: 350px; object-fit: cover; border-radius: 8px; border: 1px solid var(--primary); }
+.chart-wrapper canvas { flex: 1; max-height: 250px; width: 100%; margin: auto; }
+
+.scanning-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, transparent, rgba(0, 240, 255, 0.2), transparent); animation: scan 2s linear infinite; pointer-events: none; border-radius: 12px; }
+@keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+.detected-status { margin-top: 1rem; font-size: 1.3rem; font-weight: bold; text-align: center; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; }
+.glow-text { text-shadow: 0 0 15px var(--primary); font-weight: 600; color: white; margin-top: 0; text-align: center; }
+.blink { animation: blinker 1.5s linear infinite; }
+@keyframes blinker { 50% { opacity: 0.5; } }
+
+/* Controls Grid */
+.controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+input[type=range] { width: 100%; margin-top: 1rem; accent-color: var(--secondary); cursor: pointer; }
+.glass-select { width: 100%; padding: 0.8rem; margin-top: 1rem; background: rgba(0,0,0,0.8); color: white; border: 1px solid var(--primary); border-radius: 8px; outline: none; font-size: 1rem; }
+.val-display { float: right; color: var(--secondary); font-weight: bold; font-size: 1.2rem; }
+label { font-weight: 600; color: #fff; }
+small { display: block; color: var(--text-muted); margin-top: 0.5rem; font-size: 0.85rem;}
+
+/* Buttons */
+.btn-glow { width: 100%; padding: 1rem; font-size: 1.2rem; font-weight: bold; color: black; background: linear-gradient(90deg, var(--secondary), var(--primary)); border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; box-shadow: 0 0 20px rgba(157, 78, 221, 0.4); margin-top: 1.5rem; }
+.btn-glow:hover { box-shadow: 0 0 30px var(--secondary); transform: translateY(-2px); color: white; }
+.btn-outline { padding: 0.8rem 1.5rem; font-size: 1rem; font-weight: 600; color: white; background: transparent; border: 2px solid var(--secondary); border-radius: 8px; cursor: pointer; transition: 0.3s; }
+.btn-outline:hover, .btn-outline.active { background: var(--secondary); color: #000; }
+
+/* Visualizer & Player */
+.visualizer-container { background: rgba(0,0,0,0.6); border-radius: 12px; padding: 1rem; border: 1px solid var(--primary); box-shadow: inset 0 0 20px rgba(157, 78, 221, 0.2); }
+canvas#audioCanvas { width: 100%; height: 250px; border-radius: 8px; }
+.player-bar { display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; transition: 0.3s; }
+.btn-play, .btn-stop, .btn-download { padding: 1rem 2rem; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: white; font-size: 1.1rem; text-decoration: none; }
+.btn-play { background: #00b4d8; box-shadow: 0 0 15px rgba(0, 180, 216, 0.5); }
+.btn-stop { background: #e63946; box-shadow: 0 0 15px rgba(230, 57, 70, 0.5); }
+.btn-download { background: #2a9d8f; box-shadow: 0 0 15px rgba(42, 157, 143, 0.5); }
+
+/* Loader */
+.loader-container { text-align: center; margin-top: 2rem; }
+.spinner { width: 50px; height: 50px; border: 5px solid rgba(0, 245, 212, 0.2); border-top-color: var(--secondary); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem auto; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .split-view, .controls-grid { grid-template-columns: 1fr; flex-direction: column; }
+    .video-wrapper, .chart-wrapper { min-height: 300px; max-height: auto; }
+}
